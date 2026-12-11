@@ -1,0 +1,24 @@
+{
+  "name": "FC Barcelona 2026/27",
+  "short_name": "Barça 26/27",
+  "description": "Calendario automático, clasificaciones y próxima jornada del FC Barcelona (Fútbol y Baloncesto)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d1a",
+  "theme_color": "#090d1a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>FC Barcelona · 2026/27</title>
+
+  <!-- PWA & iPhone Home Screen -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#090d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Barça 26/27" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <style>
+    :root {
+      --bg: #080c18;
+      --surface: #11182b;
+      --surface-2: #172038;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f6ff;
+      --muted: #93a1c2;
+      --gold: #edbb00;
+      --gold-soft: rgba(237, 187, 0, 0.14);
+      --blue-fcb: #004d98;
+      --grana-fcb: #a50044;
+
+      /* Competiciones Fútbol */
+      --c-laliga: #d9264b;
+      --c-champions: #1d63dc;
+      --c-copa: #d99100;
+      --c-supercopa: #16a34a;
+
+      /* Deportes Página 2 */
+      --sport-football: #16a34a;
+      --sport-football-dark: #15803d;
+      --sport-basket: #ea580c;
+      --sport-basket-dark: #c2410c;
+
+      --win: #22c55e;
+      --draw: #eab308;
+      --loss: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, rgba(0, 77, 152, 0.18), transparent 42%),
+                  radial-gradient(circle at top left, rgba(165, 0, 68, 0.14), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    }
+
+    /* Cabecera minimalista sin morralla */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 2px 2px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-fcb) 50%, var(--grana-fcb) 50%);
+      box-shadow: 0 0 0 2px rgba(237, 187, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-strong);
+      background: rgba(23, 32, 56, 0.9);
+      color: var(--text);
+      height: 36px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .refresh-btn {
+      width: 36px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .refresh-btn.spinning {
+      animation: spin 0.8s linear infinite;
+      color: var(--gold);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .switch-btn {
+      padding: 0 11px;
+      gap: 5px;
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(234, 88, 12, 0.24));
+      border-color: rgba(237, 187, 0, 0.45);
+    }
+
+    .switch-btn.active {
+      background: linear-gradient(135deg, rgba(0, 77, 152, 0.45), rgba(165, 0, 68, 0.45));
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(237, 187, 0, 0.22);
+    }
+
+    .switch-label {
+      font-size: 11px;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    /* Tarjetas generales */
+    .card {
+      background: linear-gradient(180deg, rgba(20, 29, 52, 0.94), rgba(13, 19, 36, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* Aviso estado inicial / error */
+    .notice {
+      background: rgba(237, 187, 0, 0.1);
+      border: 1px solid rgba(237, 187, 0, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #fde68a;
+    }
+
+    .notice strong {
+      color: #fff;
+    }
+
+    /* BLOQUE 1: PRÓXIMO PARTIDO */
+    .next-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(0, 77, 152, 0.32) 0%, rgba(16, 23, 44, 0.96) 52%, rgba(165, 0, 68, 0.28) 100%);
+      border: 1px solid rgba(237, 187, 0, 0.3);
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .pill-gold {
+      background: rgba(237, 187, 0, 0.14);
+      color: var(--gold);
+      border-color: rgba(237, 187, 0, 0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pill-comp {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .pill-status {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .pill-status.tbd {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.32);
+    }
+
+    .next-matchup {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .next-teams {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+    }
+
+    .next-teams .vs {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 6px;
+      text-transform: uppercase;
+    }
+
+    .next-meta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(8, 12, 24, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+
+    .next-venue {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .next-venue strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .next-datetime {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .next-date {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .next-time {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .next-time.tbd {
+      font-size: 13px;
+      color: #fde047;
+    }
+
+    /* BLOQUE 2 (Y PÁGINA 2): CALENDARIO MENSUAL */
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cal-month-label {
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: capitalize;
+      min-width: 136px;
+      text-align: center;
+    }
+
+    .today-btn {
+      border: 1px solid rgba(237, 187, 0, 0.45);
+      background: rgba(237, 187, 0, 0.12);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch.striped {
+      background: repeating-linear-gradient(
+        -45deg,
+        #60a5fa,
+        #60a5fa 3px,
+        rgba(29, 99, 220, 0.2) 3px,
+        rgba(29, 99, 220, 0.2) 6px
+      );
+      border: 1px solid #60a5fa;
+    }
+
+    .swatch.split-swatch {
+      background: linear-gradient(90deg, var(--sport-football) 50%, var(--sport-basket) 50%);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 5px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .day-cell {
+      position: relative;
+      min-height: 54px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+
+    .day-cell.has-event {
+      cursor: pointer;
+    }
+
+    .day-cell.has-event:active {
+      transform: scale(0.95);
+    }
+
+    .day-cell.is-today {
+      border: 1.5px solid var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(237, 187, 0, 0.25);
+    }
+
+    .day-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1;
+      z-index: 2;
+      align-self: flex-start;
+      padding: 1px 3px;
+      border-radius: 6px;
+    }
+
+    .day-cell.is-today .day-num {
+      background: var(--gold);
+      color: #0b1020;
+      font-weight: 900;
+    }
+
+    /* Fichas limpias de competición en Página 1 */
+    .comp-badge {
+      width: 100%;
+      height: 29px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      position: relative;
+      letter-spacing: 0.02em;
+    }
+
+    .comp-laliga { background: var(--c-laliga); }
+    .comp-champions { background: var(--c-champions); }
+    .comp-copa { background: var(--c-copa); color: #111827; }
+    .comp-supercopa { background: var(--c-supercopa); }
+
+    /* Patrón a rayas para posibles eliminatorias */
+    .comp-laliga.is-possible {
+      background: repeating-linear-gradient(-45deg, rgba(217, 38, 75, 0.85), rgba(217, 38, 75, 0.85) 5px, rgba(217, 38, 75, 0.2) 5px, rgba(217, 38, 75, 0.2) 10px);
+      border: 1px dashed #fb7185;
+    }
+    .comp-champions.is-possible {
+      background: repeating-linear-gradient(-45deg, rgba(29, 99, 220, 0.85), rgba(29, 99, 220, 0.85) 5px, rgba(29, 99, 220, 0.2) 5px, rgba(29, 99, 220, 0.2) 10px);
+      border: 1px dashed #60a5fa;
+    }
+    .comp-copa.is-possible {
+      background: repeating-linear-gradient(-45deg, rgba(217, 145, 0, 0.85), rgba(217, 145, 0, 0.85) 5px, rgba(217, 145, 0, 0.2) 5px, rgba(217, 145, 0, 0.2) 10px);
+      border: 1px dashed #facc15;
+      color: #fff;
+    }
+    .comp-supercopa.is-possible {
+      background: repeating-linear-gradient(-45deg, rgba(22, 163, 74, 0.85), rgba(22, 163, 74, 0.85) 5px, rgba(22, 163, 74, 0.2) 5px, rgba(22, 163, 74, 0.2) 10px);
+      border: 1px dashed #4ade80;
+    }
+
+    .comp-badge.is-played {
+      opacity: 0.78;
+    }
+
+    .res-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.45);
+    }
+    .res-W { background: var(--win); }
+    .res-D { background: var(--draw); }
+    .res-L { background: var(--loss); }
+
+    /* PÁGINA 2: CALENDARIO VERDE (FÚTBOL) + NARANJA (BASKET) + MITAD/MITAD */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .filter-pill {
+      flex: 1;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .filter-pill.active {
+      background: rgba(237, 187, 0, 0.16);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .multi-cell {
+      min-height: 62px;
+      padding: 0;
+    }
+
+    .multi-cell .day-num {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: rgba(8, 12, 24, 0.65);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 4px;
+    }
+
+    .multi-cell.is-today .day-num {
+      background: var(--gold);
+      color: #080c18;
+    }
+
+    .multi-fill {
+      width: 100%;
+      height: 100%;
+      min-height: 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+      font-size: 17px;
+    }
+
+    .multi-football {
+      background: linear-gradient(180deg, var(--sport-football), var(--sport-football-dark));
+    }
+
+    .multi-football.is-possible {
+      background: repeating-linear-gradient(-45deg, rgba(22, 163, 74, 0.85), rgba(22, 163, 74, 0.85) 6px, rgba(22, 163, 74, 0.22) 6px, rgba(22, 163, 74, 0.22) 12px);
+    }
+
+    .multi-basket {
+      background: linear-gradient(180deg, var(--sport-basket), var(--sport-basket-dark));
+    }
+
+    .multi-basket.is-possible {
+      background: repeating-linear-gradient(-45deg, rgba(234, 88, 12, 0.85), rgba(234, 88, 12, 0.85) 6px, rgba(234, 88, 12, 0.22) 6px, rgba(234, 88, 12, 0.22) 12px);
+    }
+
+    .multi-split {
+      width: 100%;
+      height: 100%;
+      min-height: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .multi-half {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .multi-played-mark {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+      z-index: 2;
+    }
+
+    /* PESTAÑAS INTERNAS (BLOQUES 3 Y 4) */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(165, 0, 68, 0.42), rgba(0, 77, 152, 0.42));
+      color: #fff;
+      border-color: rgba(237, 187, 0, 0.55);
+    }
+
+    /* BLOQUE 3: CLASIFICACIÓN CON SCROLL INTERNO (~10-12 FILAS) */
+    .table-scroll {
+      max-height: 396px;
+      overflow-y: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(8, 12, 24, 0.5);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.standings {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.standings thead th {
+      position: sticky;
+      top: 0;
+      background: #10172b;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 9px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-strong);
+      z-index: 2;
+    }
+
+    table.standings thead th:nth-child(2) {
+      text-align: left;
+    }
+
+    table.standings tbody td {
+      padding: 8px 6px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.standings tbody td:nth-child(2) {
+      text-align: left;
+      font-weight: 600;
+      max-width: 155px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    table.standings tbody td.pts {
+      font-weight: 900;
+      color: #fff;
+    }
+
+    table.standings tbody tr.barca-row {
+      background: linear-gradient(90deg, rgba(0, 77, 152, 0.48), rgba(165, 0, 68, 0.45));
+      color: #fff;
+    }
+
+    table.standings tbody tr.barca-row td:nth-child(2),
+    table.standings tbody tr.barca-row td.pts {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    tr.zone-ucl td:first-child { border-left: 3px solid #2563eb; }
+    tr.zone-uel td:first-child { border-left: 3px solid #f59e0b; }
+    tr.zone-rel td:first-child { border-left: 3px solid #ef4444; }
+
+    /* BLOQUE 4: PRÓXIMA JORNADA */
+    .fixture-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .fixture-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 12px;
+    }
+
+    .fixture-row.is-barca {
+      background: linear-gradient(90deg, rgba(0, 77, 152, 0.4), rgba(165, 0, 68, 0.4));
+      border-color: rgba(237, 187, 0, 0.45);
+    }
+
+    .fixture-when {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 12, 24, 0.55);
+      border-radius: 8px;
+      padding: 5px 4px;
+      text-align: center;
+    }
+
+    .fixture-day {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: capitalize;
+    }
+
+    .fixture-hour {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 1px;
+    }
+
+    .fixture-row.is-barca .fixture-hour {
+      color: var(--gold);
+    }
+
+    .fixture-teams {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .fixture-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .fixture-line span.team-txt {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fixture-line.barca-txt {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .empty-box {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 22px 12px;
+    }
+
+    /* VENTANA MODAL CENTRADA */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #16203a, #0e1529);
+      border: 1px solid rgba(237, 187, 0, 0.4);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.16s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-date {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: capitalize;
+      color: var(--gold);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-match {
+      background: rgba(8, 12, 24, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .modal-match:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .modal-comp {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .modal-round {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .modal-teams {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .modal-score {
+      display: inline-block;
+      margin: 2px 0 8px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+    }
+
+    .modal-score.res-W { color: var(--win); border-color: rgba(34, 197, 94, 0.45); }
+    .modal-score.res-D { color: var(--draw); border-color: rgba(234, 179, 8, 0.45); }
+    .modal-score.res-L { color: var(--loss); border-color: rgba(239, 68, 68, 0.45); }
+
+    .modal-details {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .modal-details strong {
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Cabecera mínima: título compacto + botón ⚽🏀 arriba a la derecha -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <div class="brand-title">FC Barcelona <span>26/27</span></div>
+          <span class="brand-sub" id="updatedLabel">Cargando datos...</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn refresh-btn" id="refreshBtn" title="Recargar datos" aria-label="Recargar">↻</button>
+        <button class="icon-btn switch-btn" id="pageToggleBtn" title="Cambiar a calendario Fútbol y Basket">
+          <span>⚽🏀</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="syncNotice" class="notice hidden"></div>
+
+    <!-- ==================== PÁGINA 1: FÚTBOL (4 BLOQUES) ==================== -->
+    <main id="pageFootball">
+      <!-- BLOQUE 1: PRÓXIMO PARTIDO -->
+      <section class="card next-card" id="blockNext">
+        <div class="empty-box">Cargando próximo partido...</div>
+      </section>
+
+      <!-- BLOQUE 2: CALENDARIO MENSUAL (FÚTBOL) -->
+      <section class="card">
+        <div class="cal-controls">
+          <div class="cal-nav">
+            <button class="cal-arrow" id="fbPrevMonth" aria-label="Mes anterior">‹</button>
+            <div class="cal-month-label" id="fbMonthLabel"></div>
+            <button class="cal-arrow" id="fbNextMonth" aria-label="Mes siguiente">›</button>
+          </div>
+          <button class="today-btn" id="fbTodayBtn">Hoy</button>
+        </div>
+
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--c-laliga)"></span>LaLiga</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--c-champions)"></span>Champions</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--c-copa)"></span>Copa</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--c-supercopa)"></span>Supercopa</span>
+          <span class="legend-item"><span class="swatch striped"></span>Posible</span>
+        </div>
+
+        <div class="cal-weekdays">
+          <div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div>
+        </div>
+        <div class="cal-grid" id="fbCalGrid"></div>
+      </section>
+
+      <!-- BLOQUE 3: CLASIFICACIÓN (LALIGA / CHAMPIONS) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Clasificación 2026/27</div>
+        </div>
+        <div class="tabs" id="standingsTabs">
+          <button class="tab-btn active" data-tab="laliga">LaLiga EA Sports</button>
+          <button class="tab-btn" data-tab="champions">Champions League</button>
+        </div>
+        <div class="table-scroll" id="standingsContainer"></div>
+      </section>
+
+      <!-- BLOQUE 4: PRÓXIMA JORNADA -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Próxima jornada</div>
+        </div>
+        <div class="tabs" id="matchdayTabs">
+          <button class="tab-btn active" data-tab="laliga">LaLiga</button>
+          <button class="tab-btn" data-tab="champions">Champions</button>
+          <button class="tab-btn" data-tab="copa">Copa</button>
+          <button class="tab-btn" data-tab="supercopa">Supercopa</button>
+        </div>
+        <div class="fixture-list" id="matchdayContainer"></div>
+      </section>
+    </main>
+
+    <!-- ==================== PÁGINA 2: FÚTBOL + BALONCESTO ==================== -->
+    <main id="pageMulti" class="hidden">
+      <section class="card">
+        <div class="cal-controls">
+          <div class="cal-nav">
+            <button class="cal-arrow" id="multiPrevMonth" aria-label="Mes anterior">‹</button>
+            <div class="cal-month-label" id="multiMonthLabel"></div>
+            <button class="cal-arrow" id="multiNextMonth" aria-label="Mes siguiente">›</button>
+          </div>
+          <button class="today-btn" id="multiTodayBtn">Hoy</button>
+        </div>
+
+        <div class="filter-pills" id="multiFilters">
+          <button class="filter-pill active" data-filter="all">Todos</button>
+          <button class="filter-pill" data-filter="football">⚽ Fútbol</button>
+          <button class="filter-pill" data-filter="basketball">🏀 Basket</button>
+        </div>
+
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--sport-football)"></span>Fútbol</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--sport-basket)"></span>Baloncesto</span>
+          <span class="legend-item"><span class="swatch split-swatch"></span>Coinciden</span>
+          <span class="legend-item"><span class="swatch striped"></span>Posible eliminatoria</span>
+        </div>
+
+        <div class="cal-weekdays">
+          <div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div>
+        </div>
+        <div class="cal-grid" id="multiCalGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- VENTANA MODAL CENTRADA -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-date" id="modalDateTitle"></div>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Cerrar">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const MONTHS_ES = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+
+    const COMP_META = {
+      laliga:     { icon: "LL", color: "#d9264b", label: "LaLiga EA Sports" },
+      champions:  { icon: "★",  color: "#1d63dc", label: "Champions League" },
+      copa:       { icon: "♛",  color: "#d99100", label: "Copa del Rey" },
+      supercopa:  { icon: "🏆", color: "#16a34a", label: "Supercopa de España" },
+      euroleague: { icon: "🏀", color: "#ea580c", label: "Euroliga" },
+      acb:        { icon: "🏀", color: "#c2410c", label: "Liga Endesa ACB" },
+      copa_acb:   { icon: "🏀", color: "#d97706", label: "Copa del Rey ACB" }
+    };
+
+    const now = new Date();
+    const state = {
+      data: null,
+      page: "football", // "football" | "multi"
+      fbYear: now.getFullYear(),
+      fbMonth: now.getMonth(),
+      multiYear: now.getFullYear(),
+      multiMonth: now.getMonth(),
+      multiFilter: "all",
+      standingsTab: "laliga",
+      matchdayTab: "laliga"
+    };
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatLongDate(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("es-ES", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function formatShortDay(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("es-ES", {
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+      }).replace(".", "");
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadData(showSpin = false) {
+      const btn = document.getElementById("refreshBtn");
+      if (showSpin) btn.classList.add("spinning");
+
+      try {
+        const res = await fetch(`./data/datos.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.data = await res.json();
+        renderAll();
+      } catch (err) {
+        document.getElementById("updatedLabel").textContent = "Sin conexión a datos.json";
+        const notice = document.getElementById("syncNotice");
+        notice.classList.remove("hidden");
+        notice.innerHTML = `<strong>No se ha podido cargar data/datos.json.</strong> Si estás abriendo el archivo localmente, súbelo a GitHub Pages y ejecuta el workflow automático para cargar los datos reales 2026/27.`;
+      } finally {
+        setTimeout(() => btn.classList.remove("spinning"), 350);
+      }
+    }
+
+    function renderAll() {
+      const d = state.data;
+      if (!d) return;
+
+      const updatedEl = document.getElementById("updatedLabel");
+      const notice = document.getElementById("syncNotice");
+
+      if (d.status === "pending_first_sync" || !d.updated_at) {
+        updatedEl.textContent = "Pendiente de 1ª sincronización";
+        notice.classList.remove("hidden");
+        notice.innerHTML = `<strong>Falta la primera actualización automática:</strong> entra en tu repositorio de GitHub → pestaña <strong>Actions</strong> → <strong>Actualizar datos Barça 2026/27</strong> → <strong>Run workflow</strong>. En ~30 segundos aparecerá toda la temporada 2026/27 real.`;
+      } else {
+        updatedEl.textContent = `Act. ${d.updated_human || d.updated_at.slice(0, 16).replace("T", " ")}`;
+        notice.classList.add("hidden");
+      }
+
+      renderNextMatch();
+      renderFootballCalendar();
+      renderStandings();
+      renderNextMatchday();
+      renderMultiCalendar();
+    }
+
+    /* ==================== BLOQUE 1: PRÓXIMO PARTIDO ==================== */
+    function renderNextMatch() {
+      const box = document.getElementById("blockNext");
+      const matches = (state.data?.football_matches || []).filter(m => !m.possible);
+      const nowMs = Date.now();
+      const today = todayISO();
+
+      // Buscar partido en directo o próximo futuro (tolerancia de 2h por si está en juego)
+      const upcoming = matches
+        .filter(m => {
+          if (m.status === "finished") return false;
+          if (m.status === "live") return true;
+          const t = Date.parse(m.iso);
+          if (!Number.isNaN(t)) return t >= nowMs - 2 * 3600 * 1000;
+          return m.date >= today;
+        })
+        .sort((a, b) => (a.iso || a.date).localeCompare(b.iso || b.date));
+
+      const next = upcoming[0];
+      if (!next) {
+        box.innerHTML = `<div class="empty-box">No hay próximos partidos programados todavía en <strong>datos.json</strong>.</div>`;
+        return;
+      }
+
+      const meta = COMP_META[next.comp] || { icon: "⚽", color: "#004d98", label: next.comp_name };
+      const statusText = next.status === "live"
+        ? "EN JUEGO"
+        : (next.hour_confirmed ? "Oficial confirmado" : "Horario por confirmar");
+
+      const dateLabel = formatShortDay(next.date);
+
+      box.innerHTML = `
+        <div class="pills-row">
+          <span class="pill pill-gold">● Próximo partido</span>
+          <span class="pill pill-comp" style="background:${meta.color}">${esc(meta.icon)} ${esc(next.comp_name)}${next.round && next.round !== next.comp_name ? " · " + esc(next.round) : ""}</span>
+          <span class="pill pill-status ${next.hour_confirmed ? "" : "tbd"}">${esc(statusText)}</span>
+        </div>
+
+        <div class="next-matchup">
+          <div class="next-teams">
+            ${esc(next.home)} <span class="vs">vs</span> ${esc(next.away)}
+          </div>
+
+          <div class="next-meta-box">
+            <div class="next-venue">
+              <strong>🏟️ ${esc(next.venue || "Estadio por confirmar")}</strong>
+              <span>${next.barca_is_home ? "En casa" : "A domicilio"}</span>
+            </div>
+            <div class="next-datetime">
+              <div class="next-date">${esc(dateLabel)}</div>
+              <div class="next-time ${next.hour_confirmed ? "" : "tbd"}">
+                ${next.status === "live" && next.home_score !== null ? `${next.home_score} - ${next.away_score}` : esc(next.time)}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== BLOQUE 2: CALENDARIO FÚTBOL ==================== */
+    function renderFootballCalendar() {
+      const y = state.fbYear;
+      const m = state.fbMonth;
+      document.getElementById("fbMonthLabel").textContent = `${MONTHS_ES[m]} ${y}`;
+
+      const grid = document.getElementById("fbCalGrid");
+      grid.innerHTML = "";
+
+      const firstDay = new Date(y, m, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const today = todayISO();
+
+      const byDate = {};
+      for (const ev of (state.data?.football_matches || [])) {
+        if (!byDate[ev.date]) byDate[ev.date] = [];
+        byDate[ev.date].push(ev);
+      }
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "day-cell empty";
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const events = byDate[iso] || [];
+        const cell = document.createElement("div");
+        cell.className = "day-cell";
+        if (iso === today) cell.classList.add("is-today");
+
+        const numEl = document.createElement("div");
+        numEl.className = "day-num";
+        numEl.textContent = day;
+        cell.appendChild(numEl);
+
+        if (events.length > 0) {
+          cell.classList.add("has-event");
+          // Priorizar partido confirmado sobre posible si hubiera ambos
+          const ev = events.find(x => !x.possible) || events[0];
+          const meta = COMP_META[ev.comp] || { icon: "⚽" };
+
+          const badge = document.createElement("div");
+          badge.className = `comp-badge comp-${ev.comp}`;
+          if (ev.possible) badge.classList.add("is-possible");
+          if (ev.status === "finished") badge.classList.add("is-played");
+          badge.textContent = meta.icon;
+
+          if (ev.status === "finished" && ev.result) {
+            const dot = document.createElement("span");
+            dot.className = `res-dot res-${ev.result}`;
+            badge.appendChild(dot);
+          }
+
+          cell.appendChild(badge);
+          cell.addEventListener("click", () => openModal(iso, events));
+        }
+
+        grid.appendChild(cell);
+      }
+    }
+
+    /* ==================== BLOQUE 3: CLASIFICACIÓN ==================== */
+    function renderStandings() {
+      const container = document.getElementById("standingsContainer");
+      const tab = state.standingsTab;
+      const rows = (state.data?.standings || {})[tab] || [];
+
+      if (!rows.length) {
+        container.innerHTML = `<div class="empty-box">Clasificación no disponible todavía.</div>`;
+        return;
+      }
+
+      let html = `
+        <table class="standings">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Equipo</th>
+              <th>PJ</th>
+              <th>GF</th>
+              <th>GC</th>
+              <th>DG</th>
+              <th>PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      const total = rows.length;
+      for (const r of rows) {
+        const classes = [];
+        if (r.is_barca) classes.push("barca-row");
+        if (tab === "laliga") {
+          if (r.pos <= 4) classes.push("zone-ucl");
+          else if (r.pos <= 6) classes.push("zone-uel");
+          else if (r.pos >= total - 2) classes.push("zone-rel");
+        } else {
+          if (r.pos <= 8) classes.push("zone-ucl");
+          else if (r.pos <= 24) classes.push("zone-uel");
+          else classes.push("zone-rel");
+        }
+
+        const dgStr = r.dg > 0 ? `+${r.dg}` : String(r.dg);
+        html += `
+          <tr class="${classes.join(" ")}" ${r.is_barca ? 'id="barcaStandingRow"' : ""}>
+            <td>${r.pos}</td>
+            <td>${esc(r.team)}</td>
+            <td>${r.pj}</td>
+            <td>${r.gf}</td>
+            <td>${r.gc}</td>
+            <td>${dgStr}</td>
+            <td class="pts">${r.pts}</td>
+          </tr>
+        `;
+      }
+
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+
+      // Centrar scroll interno para que el Barça quede siempre visible al abrir/cambiar pestaña
+      requestAnimationFrame(() => {
+        const barcaRow = document.getElementById("barcaStandingRow");
+        if (barcaRow) {
+          const offset = barcaRow.offsetTop - container.clientHeight / 2 + barcaRow.clientHeight / 2;
+          container.scrollTop = Math.max(0, offset);
+        }
+      });
+    }
+
+    /* ==================== BLOQUE 4: PRÓXIMA JORNADA ==================== */
+    function renderNextMatchday() {
+      const container = document.getElementById("matchdayContainer");
+      const tab = state.matchdayTab;
+      const md = (state.data?.next_matchday || {})[tab];
+      const list = md?.matches || [];
+
+      // Actualizar texto de las pestañas con la ronda si existe
+      document.querySelectorAll("#matchdayTabs .tab-btn").forEach(btn => {
+        const key = btn.dataset.tab;
+        const item = (state.data?.next_matchday || {})[key];
+        if (item?.label) btn.textContent = item.label;
+      });
+
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-box">No hay partidos cercanos programados en esta competición.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(m => {
+        const isFinished = m.status === "finished" && m.home_score !== null && m.away_score !== null;
+        const centerText = isFinished ? `${m.home_score} - ${m.away_score}` : m.time;
+        const homeBarca = m.home.toLowerCase().includes("barcelona");
+        const awayBarca = m.away.toLowerCase().includes("barcelona");
+
+        return `
+          <div class="fixture-row ${m.is_barca ? "is-barca" : ""}">
+            <div class="fixture-when">
+              <span class="fixture-day">${esc(formatShortDay(m.date))}</span>
+              <span class="fixture-hour">${esc(centerText)}</span>
+            </div>
+            <div class="fixture-teams">
+              <div class="fixture-line ${homeBarca ? "barca-txt" : ""}">
+                <span class="team-txt">${esc(m.home)}</span>
+                ${isFinished ? `<span>${m.home_score}</span>` : ""}
+              </div>
+              <div class="fixture-line ${awayBarca ? "barca-txt" : ""}">
+                <span class="team-txt">${esc(m.away)}</span>
+                ${isFinished ? `<span>${m.away_score}</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ==================== PÁGINA 2: CALENDARIO FÚTBOL + BASKET ==================== */
+    function renderMultiCalendar() {
+      const y = state.multiYear;
+      const m = state.multiMonth;
+      document.getElementById("multiMonthLabel").textContent = `${MONTHS_ES[m]} ${y}`;
+
+      const grid = document.getElementById("multiCalGrid");
+      grid.innerHTML = "";
+
+      const firstDay = new Date(y, m, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const today = todayISO();
+
+      const fbList = state.multiFilter === "basketball" ? [] : (state.data?.football_matches || []);
+      const bkList = state.multiFilter === "football" ? [] : (state.data?.basketball_matches || []);
+
+      const byDate = {};
+      for (const ev of [...fbList, ...bkList]) {
+        if (!byDate[ev.date]) byDate[ev.date] = { football: [], basketball: [] };
+        byDate[ev.date][ev.sport === "basketball" ? "basketball" : "football"].push(ev);
+      }
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "day-cell multi-cell empty";
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const bucket = byDate[iso];
+        const cell = document.createElement("div");
+        cell.className = "day-cell multi-cell";
+        if (iso === today) cell.classList.add("is-today");
+
+        const numEl = document.createElement("div");
+        numEl.className = "day-num";
+        numEl.textContent = day;
+        cell.appendChild(numEl);
+
+        if (bucket && (bucket.football.length || bucket.basketball.length)) {
+          cell.classList.add("has-event");
+          const hasFb = bucket.football.length > 0;
+          const hasBk = bucket.basketball.length > 0;
+          const fbPossibleOnly = hasFb && bucket.football.every(x => x.possible);
+          const bkPossibleOnly = hasBk && bucket.basketball.every(x => x.possible);
+          const allEvents = [...bucket.football, ...bucket.basketball].sort((a, b) => (a.iso || "").localeCompare(b.iso || ""));
+          const anyPlayed = allEvents.some(x => x.status === "finished");
+
+          if (hasFb && hasBk) {
+            const split = document.createElement("div");
+            split.className = "multi-split";
+
+            const left = document.createElement("div");
+            left.className = `multi-half multi-football ${fbPossibleOnly ? "is-possible" : ""}`;
+            left.textContent = "⚽";
+
+            const right = document.createElement("div");
+            right.className = `multi-half multi-basket ${bkPossibleOnly ? "is-possible" : ""}`;
+            right.textContent = "🏀";
+
+            split.appendChild(left);
+            split.appendChild(right);
+            cell.appendChild(split);
+          } else if (hasFb) {
+            const fill = document.createElement("div");
+            fill.className = `multi-fill multi-football ${fbPossibleOnly ? "is-possible" : ""}`;
+            fill.textContent = "⚽";
+            cell.appendChild(fill);
+          } else {
+            const fill = document.createElement("div");
+            fill.className = `multi-fill multi-basket ${bkPossibleOnly ? "is-possible" : ""}`;
+            fill.textContent = "🏀";
+            cell.appendChild(fill);
+          }
+
+          if (anyPlayed) {
+            const dot = document.createElement("span");
+            dot.className = "multi-played-mark";
+            cell.appendChild(dot);
+          }
+
+          cell.addEventListener("click", () => openModal(iso, allEvents));
+        }
+
+        grid.appendChild(cell);
+      }
+    }
+
+    /* ==================== MODAL CENTRADO ==================== */
+    function openModal(isoDate, events) {
+      document.getElementById("modalDateTitle").textContent = formatLongDate(isoDate);
+      const body = document.getElementById("modalBody");
+
+      body.innerHTML = events.map(ev => {
+        const meta = COMP_META[ev.comp] || { icon: ev.sport === "basketball" ? "🏀" : "⚽", color: "#004d98" };
+        const sportIcon = ev.sport === "basketball" ? "🏀" : "⚽";
+        const isFinished = ev.status === "finished" && ev.home_score !== null && ev.away_score !== null;
+
+        let scoreHtml = "";
+        if (isFinished) {
+          scoreHtml = `<div class="modal-score ${ev.result ? "res-" + ev.result : ""}">Final: ${ev.home_score} - ${ev.away_score}</div>`;
+        }
+
+        const noteHtml = ev.possible && ev.note
+          ? `<div>📌 ${esc(ev.note)}</div>`
+          : "";
+
+        return `
+          <div class="modal-match">
+            <div class="modal-match-top">
+              <span class="modal-comp" style="background:${meta.color}">${sportIcon} ${esc(ev.comp_name)}</span>
+              <span class="modal-round">${esc(ev.round || "")}</span>
+            </div>
+            <div class="modal-teams">${esc(ev.home)} <span style="color:var(--gold);font-size:13px;">vs</span> ${esc(ev.away)}</div>
+            ${scoreHtml}
+            <div class="modal-details">
+              <div>🕒 <strong>${esc(ev.time)}</strong>${ev.hour_confirmed && !ev.possible ? " (hora España)" : ""}</div>
+              <div>🏟️ <strong>${esc(ev.venue || "Por confirmar")}</strong></div>
+              ${noteHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    /* ==================== EVENTOS UI ==================== */
+    document.getElementById("pageToggleBtn").addEventListener("click", () => {
+      const toMulti = state.page === "football";
+      state.page = toMulti ? "multi" : "football";
+      document.getElementById("pageFootball").classList.toggle("hidden", toMulti);
+      document.getElementById("pageMulti").classList.toggle("hidden", !toMulti);
+      const btn = document.getElementById("pageToggleBtn");
+      btn.classList.toggle("active", toMulti);
+      btn.innerHTML = toMulti
+        ? `<span class="switch-label">← Fútbol</span>`
+        : `<span>⚽🏀</span>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
+
+    // Meses Fútbol
+    document.getElementById("fbPrevMonth").addEventListener("click", () => {
+      state.fbMonth--;
+      if (state.fbMonth < 0) { state.fbMonth = 11; state.fbYear--; }
+      renderFootballCalendar();
+    });
+    document.getElementById("fbNextMonth").addEventListener("click", () => {
+      state.fbMonth++;
+      if (state.fbMonth > 11) { state.fbMonth = 0; state.fbYear++; }
+      renderFootballCalendar();
+    });
+    document.getElementById("fbTodayBtn").addEventListener("click", () => {
+      const t = new Date();
+      state.fbYear = t.getFullYear();
+      state.fbMonth = t.getMonth();
+      renderFootballCalendar();
+    });
+
+    // Meses Multideporte
+    document.getElementById("multiPrevMonth").addEventListener("click", () => {
+      state.multiMonth--;
+      if (state.multiMonth < 0) { state.multiMonth = 11; state.multiYear--; }
+      renderMultiCalendar();
+    });
+    document.getElementById("multiNextMonth").addEventListener("click", () => {
+      state.multiMonth++;
+      if (state.multiMonth > 11) { state.multiMonth = 0; state.multiYear++; }
+      renderMultiCalendar();
+    });
+    document.getElementById("multiTodayBtn").addEventListener("click", () => {
+      const t = new Date();
+      state.multiYear = t.getFullYear();
+      state.multiMonth = t.getMonth();
+      renderMultiCalendar();
+    });
+
+    // Filtros Página 2
+    document.querySelectorAll("#multiFilters .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#multiFilters .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.multiFilter = btn.dataset.filter;
+        renderMultiCalendar();
+      });
+    });
+
+    // Pestañas Clasificación
+    document.querySelectorAll("#standingsTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#standingsTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.standingsTab = btn.dataset.tab;
+        renderStandings();
+      });
+    });
+
+    // Pestañas Próxima jornada
+    document.querySelectorAll("#matchdayTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#matchdayTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.matchdayTab = btn.dataset.tab;
+        renderNextMatchday();
+      });
+    });
+
+    // Cierre modal
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    loadData(false);
+  </script>
+</body>
+</html>
