@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-11T15:55:41.107761+01:00",
-  "updated_human": "11/12/2026 15:55 CET",
+  "updated_at": "2026-12-11T21:35:29.429285+01:00",
+  "updated_human": "11/12/2026 21:35 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:16 future:22",
@@ -3146,9 +3146,9 @@
           "iso": "2026-12-11T21:00:00+01:00",
           "home": "Elche",
           "away": "Sevilla",
-          "status": "scheduled",
-          "home_score": null,
-          "away_score": null,
+          "status": "live",
+          "home_score": 0,
+          "away_score": 0,
           "is_barca": false,
           "round": "LaLiga EA Sports"
         },
