@@ -1,0 +1,30 @@
+{
+  "season": "2026/27",
+  "updated_at": null,
+  "status": "pending_first_sync",
+  "sources": {},
+  "football_matches": [],
+  "basketball_matches": [],
+  "standings": {
+    "laliga": [],
+    "champions": []
+  },
+  "next_matchday": {
+    "laliga": {
+      "label": "LaLiga",
+      "matches": []
+    },
+    "champions": {
+      "label": "Champions",
+      "matches": []
+    },
+    "copa": {
+      "label": "Copa del Rey",
+      "matches": []
+    },
+    "supercopa": {
+      "label": "Supercopa",
+      "matches": []
+    }
+  }
+}
