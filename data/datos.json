@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-11T21:35:29.429285+01:00",
-  "updated_human": "11/12/2026 21:35 CET",
+  "updated_at": "2026-12-12T03:55:21.327818+01:00",
+  "updated_human": "12/12/2026 03:55 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:16 future:22",
@@ -1689,10 +1689,10 @@
       "barca_is_home": false,
       "is_barca": true,
       "venue": "BELGRADE ARENA",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
-      "result": null,
+      "status": "finished",
+      "home_score": 83,
+      "away_score": 76,
+      "result": "L",
       "possible": false
     },
     {
@@ -2457,14 +2457,14 @@
       {
         "pos": 5,
         "team": "Sevilla",
-        "pj": 15,
+        "pj": 16,
         "g": 7,
-        "e": 4,
+        "e": 5,
         "p": 4,
         "gf": 28,
         "gc": 23,
         "dg": 5,
-        "pts": 25,
+        "pts": 26,
         "is_barca": false
       },
       {
@@ -2639,14 +2639,14 @@
       {
         "pos": 19,
         "team": "Elche",
-        "pj": 15,
+        "pj": 16,
         "g": 2,
-        "e": 5,
+        "e": 6,
         "p": 8,
         "gf": 17,
         "gc": 26,
         "dg": -9,
-        "pts": 11,
+        "pts": 12,
         "is_barca": false
       },
       {
@@ -3146,7 +3146,7 @@
           "iso": "2026-12-11T21:00:00+01:00",
           "home": "Elche",
           "away": "Sevilla",
-          "status": "live",
+          "status": "finished",
           "home_score": 0,
           "away_score": 0,
           "is_barca": false,
