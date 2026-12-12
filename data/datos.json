@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-12T09:54:12.932709+01:00",
-  "updated_human": "12/12/2026 09:54 CET",
+  "updated_at": "2026-12-12T15:34:19.223981+01:00",
+  "updated_human": "12/12/2026 15:34 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:16 future:22",
@@ -3159,9 +3159,9 @@
           "iso": "2026-12-12T14:00:00+01:00",
           "home": "Levante",
           "away": "Alavés",
-          "status": "scheduled",
-          "home_score": null,
-          "away_score": null,
+          "status": "live",
+          "home_score": 3,
+          "away_score": 2,
           "is_barca": false,
           "round": "LaLiga EA Sports"
         },
