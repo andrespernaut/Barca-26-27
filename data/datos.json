@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-12T21:27:43.735016+01:00",
-  "updated_human": "12/12/2026 21:27 CET",
+  "updated_at": "2026-12-13T03:57:21.933197+01:00",
+  "updated_human": "13/12/2026 03:57 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:17 future:21",
@@ -2444,14 +2444,14 @@
       {
         "pos": 4,
         "team": "Real Betis",
-        "pj": 15,
+        "pj": 16,
         "g": 9,
-        "e": 3,
+        "e": 4,
         "p": 3,
-        "gf": 27,
-        "gc": 22,
+        "gf": 28,
+        "gc": 23,
         "dg": 5,
-        "pts": 30,
+        "pts": 31,
         "is_barca": false
       },
       {
@@ -2522,14 +2522,14 @@
       {
         "pos": 10,
         "team": "Racing Santander",
-        "pj": 15,
+        "pj": 16,
         "g": 6,
-        "e": 2,
+        "e": 3,
         "p": 7,
-        "gf": 24,
-        "gc": 35,
+        "gf": 25,
+        "gc": 36,
         "dg": -11,
-        "pts": 20,
+        "pts": 21,
         "is_barca": false
       },
       {
