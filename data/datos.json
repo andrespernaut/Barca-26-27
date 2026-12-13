@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-13T15:32:46.225821+01:00",
-  "updated_human": "13/12/2026 15:32 CET",
+  "updated_at": "2026-12-13T21:25:09.907707+01:00",
+  "updated_human": "13/12/2026 21:25 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:17 future:21",
@@ -2431,14 +2431,14 @@
       {
         "pos": 3,
         "team": "Atlético Madrid",
-        "pj": 16,
+        "pj": 17,
         "g": 11,
-        "e": 1,
+        "e": 2,
         "p": 4,
-        "gf": 35,
-        "gc": 20,
+        "gf": 37,
+        "gc": 22,
         "dg": 15,
-        "pts": 34,
+        "pts": 35,
         "is_barca": false
       },
       {
@@ -2469,6 +2469,32 @@
       },
       {
         "pos": 6,
+        "team": "Real Sociedad",
+        "pj": 17,
+        "g": 8,
+        "e": 1,
+        "p": 8,
+        "gf": 28,
+        "gc": 34,
+        "dg": -6,
+        "pts": 25,
+        "is_barca": false
+      },
+      {
+        "pos": 7,
+        "team": "Athletic Club",
+        "pj": 16,
+        "g": 6,
+        "e": 6,
+        "p": 4,
+        "gf": 26,
+        "gc": 17,
+        "dg": 9,
+        "pts": 24,
+        "is_barca": false
+      },
+      {
+        "pos": 8,
         "team": "Villarreal",
         "pj": 16,
         "g": 7,
@@ -2478,32 +2504,6 @@
         "gc": 20,
         "dg": 6,
         "pts": 24,
-        "is_barca": false
-      },
-      {
-        "pos": 7,
-        "team": "Athletic Club",
-        "pj": 15,
-        "g": 6,
-        "e": 5,
-        "p": 4,
-        "gf": 25,
-        "gc": 16,
-        "dg": 9,
-        "pts": 23,
-        "is_barca": false
-      },
-      {
-        "pos": 8,
-        "team": "Real Sociedad",
-        "pj": 16,
-        "g": 7,
-        "e": 1,
-        "p": 8,
-        "gf": 26,
-        "gc": 34,
-        "dg": -8,
-        "pts": 22,
         "is_barca": false
       },
       {
@@ -2534,6 +2534,19 @@
       },
       {
         "pos": 11,
+        "team": "Deportivo",
+        "pj": 16,
+        "g": 4,
+        "e": 7,
+        "p": 5,
+        "gf": 20,
+        "gc": 24,
+        "dg": -4,
+        "pts": 19,
+        "is_barca": false
+      },
+      {
+        "pos": 12,
         "team": "Osasuna",
         "pj": 15,
         "g": 5,
@@ -2543,19 +2556,6 @@
         "gc": 24,
         "dg": -8,
         "pts": 19,
-        "is_barca": false
-      },
-      {
-        "pos": 12,
-        "team": "Deportivo",
-        "pj": 15,
-        "g": 4,
-        "e": 6,
-        "p": 5,
-        "gf": 19,
-        "gc": 23,
-        "dg": -4,
-        "pts": 18,
         "is_barca": false
       },
       {
@@ -2587,14 +2587,14 @@
       {
         "pos": 15,
         "team": "Valencia",
-        "pj": 15,
+        "pj": 16,
         "g": 4,
-        "e": 4,
+        "e": 5,
         "p": 7,
-        "gf": 13,
-        "gc": 21,
+        "gf": 15,
+        "gc": 23,
         "dg": -8,
-        "pts": 16,
+        "pts": 17,
         "is_barca": false
       },
       {
@@ -2626,13 +2626,13 @@
       {
         "pos": 18,
         "team": "Getafe",
-        "pj": 15,
+        "pj": 16,
         "g": 3,
         "e": 4,
-        "p": 8,
+        "p": 9,
         "gf": 8,
-        "gc": 24,
-        "dg": -16,
+        "gc": 26,
+        "dg": -18,
         "pts": 13,
         "is_barca": false
       },
