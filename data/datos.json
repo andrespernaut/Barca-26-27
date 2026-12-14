@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-13T21:25:09.907707+01:00",
-  "updated_human": "13/12/2026 21:25 CET",
+  "updated_at": "2026-12-14T03:59:10.077345+01:00",
+  "updated_human": "14/12/2026 03:59 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:17 future:21",
@@ -2418,14 +2418,14 @@
       {
         "pos": 2,
         "team": "Real Madrid",
-        "pj": 16,
-        "g": 12,
+        "pj": 17,
+        "g": 13,
         "e": 1,
         "p": 3,
-        "gf": 39,
+        "gf": 44,
         "gc": 14,
-        "dg": 25,
-        "pts": 37,
+        "dg": 30,
+        "pts": 40,
         "is_barca": false
       },
       {
@@ -2548,13 +2548,13 @@
       {
         "pos": 12,
         "team": "Osasuna",
-        "pj": 15,
+        "pj": 16,
         "g": 5,
         "e": 4,
-        "p": 6,
+        "p": 7,
         "gf": 16,
-        "gc": 24,
-        "dg": -8,
+        "gc": 29,
+        "dg": -13,
         "pts": 19,
         "is_barca": false
       },
