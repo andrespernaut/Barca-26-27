@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-14T21:30:57.372424+01:00",
-  "updated_human": "14/12/2026 21:30 CET",
+  "updated_at": "2026-12-15T03:52:47.681494+01:00",
+  "updated_human": "15/12/2026 03:52 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:17 future:21",
@@ -2560,6 +2560,19 @@
       },
       {
         "pos": 13,
+        "team": "Espanyol",
+        "pj": 16,
+        "g": 4,
+        "e": 6,
+        "p": 6,
+        "gf": 17,
+        "gc": 17,
+        "dg": 0,
+        "pts": 18,
+        "is_barca": false
+      },
+      {
+        "pos": 14,
         "team": "Rayo Vallecano",
         "pj": 16,
         "g": 5,
@@ -2569,19 +2582,6 @@
         "gc": 30,
         "dg": -12,
         "pts": 18,
-        "is_barca": false
-      },
-      {
-        "pos": 14,
-        "team": "Espanyol",
-        "pj": 15,
-        "g": 4,
-        "e": 5,
-        "p": 6,
-        "gf": 16,
-        "gc": 16,
-        "dg": 0,
-        "pts": 17,
         "is_barca": false
       },
       {
@@ -2600,14 +2600,14 @@
       {
         "pos": 16,
         "team": "Celta Vigo",
-        "pj": 15,
+        "pj": 16,
         "g": 2,
-        "e": 7,
+        "e": 8,
         "p": 6,
-        "gf": 13,
-        "gc": 18,
+        "gf": 14,
+        "gc": 19,
         "dg": -5,
-        "pts": 13,
+        "pts": 14,
         "is_barca": false
       },
       {
