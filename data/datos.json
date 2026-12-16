@@ -1,12 +1,12 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-15T21:29:19.416658+01:00",
-  "updated_human": "15/12/2026 21:29 CET",
+  "updated_at": "2026-12-16T03:04:18.699791+01:00",
+  "updated_human": "16/12/2026 03:04 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:17 future:21",
     "espn_champions": "past:6 future:2",
-    "espn_copa": "past:0 future:1",
+    "espn_copa": "past:1 future:0",
     "espn_supercopa": "past:0 future:1",
     "espn_all_backup": "merged:48",
     "standings_laliga": "ok (20)",
@@ -517,10 +517,10 @@
       "barca_is_home": false,
       "is_barca": true,
       "venue": "Ibercaja Estadio",
-      "status": "live",
+      "status": "finished",
       "home_score": 0,
-      "away_score": 2,
-      "result": null,
+      "away_score": 3,
+      "result": "W",
       "possible": false
     },
     {
@@ -3512,7 +3512,7 @@
       ]
     },
     "copa": {
-      "label": "Copa · Round of 32",
+      "label": "Copa",
       "comp": "copa",
       "matches": [
         {
@@ -3548,11 +3548,11 @@
           "iso": "2026-12-15T21:00:00+01:00",
           "home": "Antequera CF",
           "away": "Villarreal",
-          "status": "live",
-          "home_score": 0,
+          "status": "finished",
+          "home_score": 1,
           "away_score": 1,
           "is_barca": false,
-          "round": "Copa del Rey"
+          "round": "Antequera CF win 4-2 on penalties"
         },
         {
           "id": "espn-copa-401938072",
@@ -3561,11 +3561,11 @@
           "iso": "2026-12-15T21:00:00+01:00",
           "home": "FC Cartagena",
           "away": "Sevilla",
-          "status": "live",
-          "home_score": 0,
-          "away_score": 0,
+          "status": "finished",
+          "home_score": 1,
+          "away_score": 1,
           "is_barca": false,
-          "round": "Copa del Rey"
+          "round": "Sevilla win 2-0 on penalties"
         },
         {
           "id": "espn-copa-401938080",
@@ -3574,9 +3574,9 @@
           "iso": "2026-12-15T21:00:00+01:00",
           "home": "Real Zaragoza",
           "away": "FC Barcelona",
-          "status": "live",
+          "status": "finished",
           "home_score": 0,
-          "away_score": 2,
+          "away_score": 3,
           "is_barca": true,
           "round": "Copa del Rey"
         },
