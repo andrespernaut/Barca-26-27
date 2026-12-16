@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-16T09:03:36.885792+01:00",
-  "updated_human": "16/12/2026 09:03 CET",
+  "updated_at": "2026-12-16T15:02:11.851576+01:00",
+  "updated_human": "16/12/2026 15:02 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:17 future:21",
@@ -572,9 +572,9 @@
       "comp_name": "LaLiga EA Sports",
       "round": "2026-27 LALIGA",
       "date": "2027-01-10",
-      "time": "Por confirmar",
+      "time": "21:00",
       "iso": "2027-01-10T21:00:00+01:00",
-      "hour_confirmed": false,
+      "hour_confirmed": true,
       "home": "Osasuna",
       "away": "FC Barcelona",
       "barca_is_home": false,
