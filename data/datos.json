@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-17T20:46:05.500816+01:00",
-  "updated_human": "17/12/2026 20:46 CET",
+  "updated_at": "2026-12-18T02:58:08.333650+01:00",
+  "updated_human": "18/12/2026 02:58 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:17 future:21",
@@ -13,7 +13,7 @@
     "standings_champions": "ok (36)",
     "matchday_laliga": "ok (10)",
     "matchday_champions": "ok (18)",
-    "matchday_copa": "ok (16)",
+    "matchday_copa": "ok (11)",
     "matchday_supercopa": "ok (2)",
     "euroleague_basket": "ok v2 (38)",
     "acb_basket": "error"
@@ -3516,71 +3516,6 @@
       "comp": "copa",
       "matches": [
         {
-          "id": "espn-copa-401938086",
-          "date": "2026-12-15",
-          "time": "19:00",
-          "iso": "2026-12-15T19:00:00+01:00",
-          "home": "CE Europa",
-          "away": "Málaga",
-          "status": "finished",
-          "home_score": 1,
-          "away_score": 0,
-          "is_barca": false,
-          "round": "Copa del Rey"
-        },
-        {
-          "id": "espn-copa-401938071",
-          "date": "2026-12-15",
-          "time": "19:00",
-          "iso": "2026-12-15T19:00:00+01:00",
-          "home": "Zamora CF",
-          "away": "Real Betis",
-          "status": "finished",
-          "home_score": 0,
-          "away_score": 3,
-          "is_barca": false,
-          "round": "Copa del Rey"
-        },
-        {
-          "id": "espn-copa-401938087",
-          "date": "2026-12-15",
-          "time": "21:00",
-          "iso": "2026-12-15T21:00:00+01:00",
-          "home": "Antequera CF",
-          "away": "Villarreal",
-          "status": "finished",
-          "home_score": 1,
-          "away_score": 1,
-          "is_barca": false,
-          "round": "Antequera CF win 4-2 on penalties"
-        },
-        {
-          "id": "espn-copa-401938072",
-          "date": "2026-12-15",
-          "time": "21:00",
-          "iso": "2026-12-15T21:00:00+01:00",
-          "home": "FC Cartagena",
-          "away": "Sevilla",
-          "status": "finished",
-          "home_score": 1,
-          "away_score": 1,
-          "is_barca": false,
-          "round": "Sevilla win 2-0 on penalties"
-        },
-        {
-          "id": "espn-copa-401938080",
-          "date": "2026-12-15",
-          "time": "21:00",
-          "iso": "2026-12-15T21:00:00+01:00",
-          "home": "Real Zaragoza",
-          "away": "FC Barcelona",
-          "status": "finished",
-          "home_score": 0,
-          "away_score": 3,
-          "is_barca": true,
-          "round": "Copa del Rey"
-        },
-        {
           "id": "espn-copa-401938088",
           "date": "2026-12-16",
           "time": "19:00",
@@ -3678,9 +3613,9 @@
           "iso": "2026-12-17T19:00:00+01:00",
           "home": "Cádiz",
           "away": "Sporting Gijón",
-          "status": "live",
-          "home_score": 1,
-          "away_score": 1,
+          "status": "finished",
+          "home_score": 2,
+          "away_score": 4,
           "is_barca": false,
           "round": "Copa del Rey"
         },
@@ -3691,11 +3626,11 @@
           "iso": "2026-12-17T19:00:00+01:00",
           "home": "FC Andorra",
           "away": "Tenerife",
-          "status": "live",
+          "status": "finished",
           "home_score": 1,
           "away_score": 1,
           "is_barca": false,
-          "round": "Copa del Rey"
+          "round": "Tenerife win 3-1 on penalties"
         },
         {
           "id": "espn-copa-401938070",
@@ -3704,9 +3639,9 @@
           "iso": "2026-12-17T21:00:00+01:00",
           "home": "Granada",
           "away": "Athletic Club",
-          "status": "scheduled",
-          "home_score": null,
-          "away_score": null,
+          "status": "finished",
+          "home_score": 0,
+          "away_score": 6,
           "is_barca": false,
           "round": "Copa del Rey"
         },
@@ -3717,9 +3652,9 @@
           "iso": "2026-12-17T21:00:00+01:00",
           "home": "Real Ávila",
           "away": "Real Madrid",
-          "status": "scheduled",
-          "home_score": null,
-          "away_score": null,
+          "status": "finished",
+          "home_score": 1,
+          "away_score": 3,
           "is_barca": false,
           "round": "Copa del Rey"
         }
