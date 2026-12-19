@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-18T20:50:36.180537+01:00",
-  "updated_human": "18/12/2026 20:50 CET",
+  "updated_at": "2026-12-19T02:58:26.085334+01:00",
+  "updated_human": "19/12/2026 02:58 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:17 future:21",
@@ -1752,10 +1752,10 @@
       "barca_is_home": true,
       "is_barca": true,
       "venue": "PALAU BLAUGRANA",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
-      "result": null,
+      "status": "finished",
+      "home_score": 97,
+      "away_score": 106,
+      "result": "L",
       "possible": false
     },
     {
