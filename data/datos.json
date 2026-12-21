@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-20T20:45:13.105223+01:00",
-  "updated_human": "20/12/2026 20:45 CET",
+  "updated_at": "2026-12-21T03:15:56.553980+01:00",
+  "updated_human": "21/12/2026 03:15 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:18 future:20",
@@ -2439,14 +2439,14 @@
       {
         "pos": 2,
         "team": "Real Madrid",
-        "pj": 17,
-        "g": 13,
+        "pj": 18,
+        "g": 14,
         "e": 1,
         "p": 3,
-        "gf": 44,
+        "gf": 47,
         "gc": 14,
-        "dg": 30,
-        "pts": 40,
+        "dg": 33,
+        "pts": 43,
         "is_barca": false
       },
       {
@@ -2582,13 +2582,13 @@
       {
         "pos": 13,
         "team": "Deportivo",
-        "pj": 16,
+        "pj": 17,
         "g": 4,
         "e": 7,
-        "p": 5,
+        "p": 6,
         "gf": 20,
-        "gc": 24,
-        "dg": -4,
+        "gc": 27,
+        "dg": -7,
         "pts": 19,
         "is_barca": false
       },
