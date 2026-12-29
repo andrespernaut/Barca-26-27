@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-29T09:14:59.676801+01:00",
-  "updated_human": "29/12/2026 09:14 CET",
+  "updated_at": "2026-12-29T15:06:10.424484+01:00",
+  "updated_human": "29/12/2026 15:06 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:18 future:20",
@@ -658,9 +658,9 @@
       "comp_name": "LaLiga EA Sports",
       "round": "2026-27 LALIGA",
       "date": "2027-01-17",
-      "time": "Por confirmar",
-      "iso": "2027-01-17T21:00:00+01:00",
-      "hour_confirmed": false,
+      "time": "16:15",
+      "iso": "2027-01-17T16:15:00+01:00",
+      "hour_confirmed": true,
       "home": "FC Barcelona",
       "away": "Elche",
       "barca_is_home": true,
