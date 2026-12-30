@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
-  "updated_at": "2026-12-30T15:05:15.600571+01:00",
-  "updated_human": "30/12/2026 15:05 CET",
+  "updated_at": "2026-12-30T20:55:26.078447+01:00",
+  "updated_human": "30/12/2026 20:55 CET",
   "status": "ok",
   "sources": {
     "espn_laliga": "past:18 future:20",
@@ -1794,10 +1794,10 @@
       "barca_is_home": false,
       "is_barca": true,
       "venue": "TURKCELL BASKETBALL DEVELOPMENT CENTER",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
-      "result": null,
+      "status": "finished",
+      "home_score": 101,
+      "away_score": 75,
+      "result": "L",
       "possible": false
     },
     {
